@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Web Player</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-brands fa-spotify"></i>
+                <span>Spotify</span>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="#"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+                <a href="#"><i class="fa-solid fa-book"></i> Your Library</a>
+            </nav>
+
+            <div class="action-links">
+                <a href="#"><i class="fa-solid fa-square-plus"></i> Create Playlist</a>
+                <a href="#"><i class="fa-solid fa-heart" style="background: linear-gradient(135deg, #450af5, #c4efd9); -webkit-background-clip: text; color: transparent; background-clip: text;"></i> Liked Songs</a>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="playlists">
+                <ul>
+                    <li>Epic Instrumentals</li>
+                    <li>Movie Themes</li>
+                    <li>Focus Vibes</li>
+                    <li>Workout Mix</li>
+                    <li>Chillout Lounge</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="nav-arrows">
+                    <button class="arrow-btn"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="arrow-btn disabled"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="user-profile">
+                    <button class="upgrade-btn">Explore Premium</button>
+                    <div class="profile-icon"><i class="fa-solid fa-user"></i></div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <section class="playlist-header">
+                    <img src="https://images.unsplash.com/photo-1614680376593-902f74cf0d41?q=80&w=2000&auto=format&fit=crop" alt="Playlist Cover" class="playlist-image">
+                    <div class="playlist-info">
+                        <span class="type">Playlist</span>
+                        <h1>Epic Anthems</h1>
+                        <p class="description">Powerful soundtracks and epic background music.</p>
+                        <div class="stats">
+                            <i class="fa-brands fa-spotify" style="color: #1db954;"></i>
+                            <b>Spotify</b> • 12,345 likes • 3 songs, <span>about 15 min</span>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="action-bar">
+                    <button class="play-btn-large" id="main-play-btn"><i class="fa-solid fa-play"></i></button>
+                    <button class="icon-btn"><i class="fa-regular fa-heart"></i></button>
+                    <button class="icon-btn"><i class="fa-solid fa-ellipsis"></i></button>
+                </div>
+
+                <section class="track-list">
+                    <div class="track-list-header">
+                        <div class="col col-title"># Title</div>
+                        <div class="col col-album">Album</div>
+                        <div class="col col-date">Date added</div>
+                        <div class="col col-duration"><i class="fa-regular fa-clock"></i></div>
+                    </div>
+                    <div class="tracks-container" id="tracks-container">
+                        <!-- Tracks will be injected here via JS -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Player -->
+    <footer class="player">
+        <div class="player-left">
+            <img src="" alt="Album Art" class="current-album-art" id="current-cover" style="display: none;">
+            <div class="track-info">
+                <div class="track-name" id="current-title">Select a track</div>
+                <div class="track-artist" id="current-artist">-</div>
+            </div>
+            <button class="icon-btn small"><i class="fa-regular fa-heart"></i></button>
+        </div>
+
+        <div class="player-center">
+            <div class="player-controls">
+                <button class="icon-btn shuffle-btn"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="icon-btn prev-btn" id="prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-pause-btn" id="play-pause-btn"><i class="fa-solid fa-play"></i></button>
+                <button class="icon-btn next-btn" id="next-btn"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="icon-btn repeat-btn"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+            <div class="playback-bar">
+                <span class="time current-time" id="current-time">0:00</span>
+                <div class="progress-bar-container" id="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress"></div>
+                    </div>
+                </div>
+                <span class="time total-time" id="total-time">0:00</span>
+            </div>
+        </div>
+
+        <div class="player-right">
+            <button class="icon-btn small"><i class="fa-solid fa-microphone"></i></button>
+            <button class="icon-btn small"><i class="fa-solid fa-bars"></i></button>
+            <button class="icon-btn small"><i class="fa-solid fa-desktop"></i></button>
+            <div class="volume-control">
+                <button class="icon-btn small"><i class="fa-solid fa-volume-high"></i></button>
+                <div class="progress-bar-container volume-slider" id="volume-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="volume-progress" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
